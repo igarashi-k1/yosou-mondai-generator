@@ -128,6 +128,56 @@ h1,h2,h3{font-family:"Kosugi Maru","Noto Sans JP",sans-serif; text-wrap:balance;
 
 footer{text-align:center; font-size:11px; color:var(--ink-dim); padding-bottom:10px; line-height:1.7;}
 [hidden]{display:none!important;}
+
+/* ---- 本番形式（印刷・PDF） ---- */
+.exam-btn{
+  margin-top:10px; width:100%; padding:14px; border-radius:14px; cursor:pointer;
+  border:2px solid var(--primary); background:var(--surface); color:var(--primary);
+  font-family:"Kosugi Maru",sans-serif; font-size:15px; font-weight:700;
+}
+.exam-btn:focus-visible,.exam-bar button:focus-visible{outline:2px solid var(--accent); outline-offset:2px;}
+.exam-bar button{appearance:none;}
+.sheet{
+  background:#fff; color:#000; border:1px solid var(--line); border-radius:6px;
+  padding:22px 18px; margin-top:16px; font-family:"Noto Sans JP",sans-serif; font-size:14px; line-height:1.5;
+}
+.sheet h2{font-family:inherit; font-size:17px; text-align:center; font-weight:700;}
+.sheet .sub{text-align:center; font-size:12px; margin:2px 0 10px;}
+.sheet table{width:100%; border-collapse:collapse;}
+.sheet th,.sheet td{border:1px solid #000; padding:4px 6px;}
+.sheet th{font-weight:500; font-size:12px; background:#eee;}
+.sheet .id-table{margin-bottom:10px;}
+.sheet .id-table td{height:40px; width:30%;}
+.sheet .id-table th{white-space:nowrap;}
+.sheet .notes{border:1px solid #000; padding:8px 10px; margin-bottom:12px; font-size:12.5px;}
+.sheet .notes ol{margin:2px 0 0; padding-left:1.8em;}
+.sheet .num{width:2.6em; text-align:center;}
+.sheet .ans{width:4.2em; text-align:center;}
+.sheet .big{font-size:17px; font-weight:700; line-height:1.2;}
+.sheet .ro{font-size:11px; color:#333; overflow-wrap:anywhere;}
+.sheet .key{table-layout:fixed; margin-bottom:12px; text-align:center;}
+.sheet .key th,.sheet .key td{padding:2px;}
+.sheet .setno{text-align:right; font-size:11px; margin:0 0 4px;}
+.sheet .small{font-size:11px; margin:8px 0 0;}
+
+@media (max-width:480px){ .sheet .id-table th{font-size:10px; padding:4px 3px;} .sheet{padding:18px 10px;} }
+@page{size:A4 portrait; margin:12mm 13mm;}
+@media print{
+  body.exam{display:block; background:#fff; padding:0; min-height:0;}
+  body.exam .masthead, body.exam footer, body.exam .exam-bar{display:none;}
+  body.exam .app{display:block; max-width:none;}
+  body.exam #screen-exam{background:none; border:none; box-shadow:none; padding:0;}
+  body.exam .sheet{border:none; border-radius:0; padding:0; margin:0; font-size:12pt; line-height:1.4; -webkit-print-color-adjust:exact; print-color-adjust:exact;}
+  body.exam .sheet h2{font-size:14pt;}
+  body.exam .sheet .notes{font-size:9.5pt;}
+  body.exam .sheet .ro{font-size:9pt;}
+  body.exam .sheet .q-table td{padding:1.9mm 2mm;}
+  body.exam .sheet tr{break-inside:avoid;}
+  body.exam .sheet thead{display:table-header-group;}
+  body.exam #sheet-answers{break-before:page;}
+  body.exam #sheet-answers .a-table td{padding:.8mm 2mm; font-size:9pt; line-height:1.35;}
+  body.exam #sheet-answers .a-table .big{font-size:11pt;}
+}
 </style>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Kosugi+Maru&family=Noto+Sans+JP:wght@400;500;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
@@ -153,6 +203,7 @@ footer{text-align:center; font-size:11px; color:var(--ink-dim); padding-bottom:1
       <span class="genre-chip">🦺 まなー・あんぜん</span>
     </div>
     <button class="generate-btn" id="btn-generate">あたらしい 予想問題 を つくる</button>
+    <button class="exam-btn" id="btn-exam">🖨 本番形式 25問 を 印刷・PDF にする（解答つき）</button>
     <p class="offline-note">生成はすべてこの端末（ブラウザ）の中だけで行われます。インターネット接続やAIの呼び出しは行いません。実行のたびに新しい組み合わせになります。</p>
   </section>
 
@@ -197,6 +248,21 @@ footer{text-align:center; font-size:11px; color:var(--ink-dim); padding-bottom:1
       <div class="btn" id="btn-same">おなじ もんだい を もういちど</div>
       <div class="btn primary" id="btn-new">あたらしい もんだい を つくる</div>
     </div>
+  </section>
+
+  <!-- ============ 本番形式（印刷・PDF） ============ -->
+  <section id="screen-exam" class="card" hidden>
+    <div class="exam-bar">
+      <h2 style="font-size:16px;">本番形式 25問（解答つき）</h2>
+      <p class="offline-note" style="text-align:left;">「印刷・PDF保存」を押すと、問題・解答用紙と、正解・解説が まとめて A4で 印刷されます。PDFにするときは、印刷画面の送信先（プリンター）で「PDFに保存」を選んでください。</p>
+      <button class="generate-btn" id="btn-print" style="margin-top:12px;">🖨 印刷・PDF保存</button>
+      <div class="btn-row" style="margin-top:10px;">
+        <button class="btn" id="btn-exam-back">もどる</button>
+        <button class="btn" id="btn-exam-new">べつの 25問 を つくる</button>
+      </div>
+    </div>
+    <div class="sheet" id="sheet-questions"></div>
+    <div class="sheet" id="sheet-answers"></div>
   </section>
 
   <footer>この予想問題はAIが作成したオリジナル問題です。公式の検定試験の内容を保証するものではありません。<br>PC版のオフラインツール（Python版）も同じロジックで動作します。</footer>
@@ -313,6 +379,20 @@ var TOOLS = [
   ["あんぜんくつ","すべりにくく して てんとう を ふせぐ"]
 ];
 
+/* ×もんだい に つかうと「まちがい」と いいきれない くみあわせ（しゅつだい しない） */
+var AMBIGUOUS_PURPOSES = {
+  "じざいぼうき":["ゆか の ほこり を とる","みず を つかわずに ほこり を とる"],
+  "かんしき もっぷ":["みず を つかわずに ほこり を とる"],
+  "しっしき もっぷ":["ゆか の ほこり を とる","ゆか の みず を あつめる"],
+  "ぱてないふ":["ゆか の がんこな よごれ を こする"],
+  "だすと こんとろーる":["ゆか の ほこり を とる"],
+  "ふろあー ぽりっしゃー":["ゆか の がんこな よごれ を こする"],
+  "そうじき":["ゆか の ほこり を とる","みず を つかわずに ほこり を とる"],
+  "ぶんかちりとり":["たいりょう の ごみ を はこぶ"],
+  "でっきぶらし":["ゆか を みがく"],
+  "だいしゃ":["はきあつめた ごみ を いれる"]
+};
+
 var DETERGENT_TYPES = ["さんせい","あるかりせい","ちゅうせい"];
 var DIRTS = [
   ["べんき の にょうせき","さんせい"],
@@ -379,7 +459,8 @@ function buildToolQuestion(nextTool){
   var isTrue = Math.random() < 0.5;
   var chosenPurpose = purpose;
   if(!isTrue){
-    var others = TOOLS.filter(function(t){ return t[0] !== tool; }).map(function(t){ return t[1]; });
+    var ng = AMBIGUOUS_PURPOSES[tool] || [];
+    var others = TOOLS.filter(function(t){ return t[0] !== tool && ng.indexOf(t[1]) === -1; }).map(function(t){ return t[1]; });
     chosenPurpose = others[Math.floor(Math.random()*others.length)];
   }
   var text = tool + " は " + chosenPurpose + " どうぐ で ある。";
@@ -418,6 +499,17 @@ function generateQuestions(count){
     out.push(q);
   }
   return out;
+}
+
+/* 本番形式 25問：ジャンルごとの かずを きめて、おなじ ざいりょう が 2かい でない ように する */
+var EXAM_PLAN = [[buildStaticQuestion, STATIC_FACTS, 12], [buildToolQuestion, TOOLS, 8], [buildDetergentQuestion, DIRTS, 5]];
+function generateExam(){
+  var out = [];
+  EXAM_PLAN.forEach(function(p){
+    var next = makeCycle(p[1]);
+    for(var i=0;i<p[2];i++) out.push(p[0](next));
+  });
+  return shuffle(out);
 }
 
 /* ============================================================
@@ -591,7 +683,7 @@ function buildCountRow(){
 }
 
 function showScreen(id){
-  ["screen-setup","screen-quiz","screen-result"].forEach(function(s){
+  ["screen-setup","screen-quiz","screen-result","screen-exam"].forEach(function(s){
     byId(s).hidden = (s !== id);
   });
 }
@@ -660,6 +752,64 @@ function showResult(){
   byId("result-mascot").innerHTML = pct===100 ? MASCOT_PERFECT : pct>=80 ? MASCOT_GREAT : pct>=60 ? MASCOT_GOOD : MASCOT_TRY;
 }
 
+/* ---- 本番形式（印刷・PDF） ---- */
+var DEFAULT_TITLE = document.title;
+
+function renderExam(qs, setNo){
+  var no = '<p class="setno">もんだい セット No. ' + setNo + '</p>';
+  var title = 'ビルクリーニング技能検定 基礎級 予想問題';
+
+  byId("sheet-questions").innerHTML = no +
+    '<h2>' + title + '</h2><p class="sub">がっかしけん もんだい・かいとう ようし（非公式・練習用）</p>' +
+    '<table class="id-table"><tr><th>じゅけんばんごう</th><td></td><th>なまえ</th><td></td><th>てんすう</th><td style="width:14%;text-align:right;white-space:nowrap;">／' + qs.length + '</td></tr></table>' +
+    '<div class="notes"><b>ちゅうい</b><ol>' +
+    '<li>じゅけんばんごう と なまえ を かきなさい。</li>' +
+    '<li>もんだい は ぜんぶ で ' + qs.length + 'もん です。</li>' +
+    '<li>こたえ は「ただしい」か「あやまり」の どちらか です。ただしい と おもう とき は ○、あやまり と おもう とき は × を「こたえ」に かきなさい。</li>' +
+    '<li>しけんちゅう は、けいたいでんわ を つかっては いけません。となり の ひと と はなしては いけません。</li>' +
+    '</ol></div>' +
+    '<table class="q-table"><thead><tr><th class="num">No.</th><th>もんだい</th><th class="ans">こたえ</th></tr></thead><tbody>' +
+    qs.map(function(q,i){
+      return '<tr><td class="num">' + (i+1) + '</td><td>' + q.text + '<div class="ro">' + q.romaji + '</div></td><td class="ans"></td></tr>';
+    }).join("") + '</tbody></table>';
+
+  var key = "";
+  for(var s=0; s<qs.length; s+=13){
+    var part = qs.slice(s, s+13);
+    key += '<table class="key"><tr>';
+    for(var a=0;a<13;a++) key += '<th>' + (part[a] ? s+a+1 : '') + '</th>';
+    key += '</tr><tr>';
+    for(var b=0;b<13;b++) key += '<td class="big">' + (part[b] ? (part[b].answer ? '○' : '×') : '&nbsp;') + '</td>';
+    key += '</tr></table>';
+  }
+  byId("sheet-answers").innerHTML = no +
+    '<h2>せいかい・かいせつ</h2><p class="sub">' + title + '</p>' + key +
+    '<table class="a-table"><thead><tr><th class="num">No.</th><th class="num">正解</th><th>かいせつ</th></tr></thead><tbody>' +
+    qs.map(function(q,i){
+      return '<tr><td class="num">' + (i+1) + '</td><td class="num big">' + (q.answer ? '○' : '×') + '</td><td>' + q.kaisetsu + '</td></tr>';
+    }).join("") + '</tbody></table>' +
+    '<p class="small">この予想問題はAIが作成した非公式のオリジナル問題です。公式の検定試験の内容を保証するものではありません。</p>';
+}
+
+function startExam(){
+  var d = new Date(), p2 = function(n){ return (n<10 ? "0" : "") + n; };
+  var setNo = "" + d.getFullYear() + p2(d.getMonth()+1) + p2(d.getDate()) + "-" + p2(d.getHours()) + p2(d.getMinutes()) + p2(d.getSeconds());
+  renderExam(generateExam(), setNo);
+  document.title = "ビルクリーニング基礎級_予想問題_" + setNo;  /* PDFの ファイルめい に なる */
+  document.body.classList.add("exam");
+  showScreen("screen-exam");
+  window.scrollTo(0,0);
+}
+function leaveExam(){
+  document.title = DEFAULT_TITLE;
+  document.body.classList.remove("exam");
+  showScreen("screen-setup");
+}
+
+byId("btn-exam").addEventListener("click", startExam);
+byId("btn-exam-new").addEventListener("click", startExam);
+byId("btn-exam-back").addEventListener("click", leaveExam);
+byId("btn-print").addEventListener("click", function(){ window.print(); });
 byId("btn-maru").addEventListener("click", function(){ answer(true); });
 byId("btn-batsu").addEventListener("click", function(){ answer(false); });
 byId("btn-next").addEventListener("click", nextQuestion);
