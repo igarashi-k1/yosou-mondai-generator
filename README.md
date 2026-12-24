@@ -1,6 +1,6 @@
 # ビルクリーニング技能検定 基礎級 - 予想問題 自動生成ツール
 
-### 📱 [今すぐアプリを開く（スマホ・PC対応）](https://igarashi-k1.github.io/yosou-mondai-generator/)
+### 📱 [今すぐアプリを開く（スマホ・PC対応／本番形式25問の印刷・PDF対応）](https://igarashi-k1.github.io/yosou-mondai-generator/)
 
 上のリンクをスマホのブラウザで開いて「ホーム画面に追加」すると、アプリのように
 いつでもすぐアクセスできます。インストール不要・通信不要（初回読み込み後）です。
@@ -38,7 +38,7 @@ python generate_yosou_mondai.py --count 20 --txt       # テキスト版（解�
 
 ## 本番形式の印刷・PDF（解答つき）
 
-アプリ（`index.html` / `generator.html`）の最初の画面で
+[アプリ](https://igarashi-k1.github.io/yosou-mondai-generator/)（オフラインでは [generator.html](generator.html)）の最初の画面で
 「🖨 本番形式 25問 を 印刷・PDF にする」を押すと、A4 の問題・解答用紙（25問・2ページ）と
 正解・解説（1ページ）が表示されます。「印刷・PDF保存」からそのまま印刷するか、
 印刷画面の送信先で「PDFに保存」を選ぶと PDF になります。
